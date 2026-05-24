@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "CuraFlow Mobile",
+    "slug": "curaflow-mobile",
+    "version": "1.0.0",
+    "scheme": "curaflow",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "jsEngine": "jsc",
+    "splash": {
+      "backgroundColor": "#1e4d4d"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "android": {
+      "package": "com.curaflow.mobile",
+      "minSdkVersion": 24,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [{ "scheme": "curaflow" }],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.curaflow.mobile"
+    },
+    "plugins": [
+      "expo-apple-authentication",
+      "@react-native-google-signin/google-signin",
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow CuraFlow to use your location for SOS emergency services."
+        }
+      ]
+    ]
+  }
+}
