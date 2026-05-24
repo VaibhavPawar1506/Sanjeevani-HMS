@@ -1,0 +1,15 @@
+﻿target/
+.git/
+.idea/
+.vscode/
+.settings/
+.apt_generated/
+.apt_generated_tests/
+*.log
+build_*.txt
+build/
+docs/
+tools/
+src/bin/
+src/**/.metadata/
+**/.DS_Store
