@@ -85,7 +85,19 @@ public class AuthService {
     }
 
     public AuthResponse login(LoginRequest request) {
-        User user = userRepository.findByEmail(request.getEmail())
+        String email = request.getEmail();
+        if (email == null || email.isBlank()) {
+            email = request.getUsernameOrEmail();
+        }
+        if (email == null || email.isBlank()) {
+            throw new BadRequestException("Email is required");
+        }
+        if (!email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
+            throw new BadRequestException("Invalid email format");
+        }
+
+        final String finalEmail = email;
+        User user = userRepository.findByEmail(finalEmail)
                 .orElseThrow(() -> new BadRequestException("User not found"));
 
         // Bypass hospital checks for SUPER_ADMIN
@@ -107,12 +119,18 @@ public class AuthService {
 
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
-                        request.getEmail(),
+                        finalEmail,
                         request.getPassword()
                 )
         );
 
         String token = jwtService.generateToken(user);
+
+        // Look up patient record if this is a patient login
+        Patient patient = null;
+        if (user.getRole() == Role.PATIENT) {
+            patient = patientRepository.findByUser(user).orElse(null);
+        }
 
         return AuthResponse.builder()
                 .token(token)
@@ -123,6 +141,8 @@ public class AuthService {
                 .hospitalName(user.getHospital() != null ? user.getHospital().getName() : "System Platform")
                 .hospitalCode(user.getHospital() != null ? user.getHospital().getHospitalCode() : "SYSTEM")
                 .hospitalId(user.getHospital() != null ? user.getHospital().getId() : null)
+                .patientId(patient != null ? patient.getId() : null)
+                .patientCode(patient != null ? "PAT-" + patient.getId() : null)
                 .build();
     }
 

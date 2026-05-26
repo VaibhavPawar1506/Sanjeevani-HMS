@@ -64,7 +64,11 @@ public class DoctorService {
         java.time.LocalTime time = availableTimeStr != null ? java.time.LocalTime.parse(availableTimeStr) : null;
         Long hospitalId = getScopedHospitalId(user, requestedHospitalId);
         Long departmentId = getScopedDepartmentId(user, requestedDepartmentId);
-        return doctorRepository.searchDoctors(hospitalId, departmentId, specialization, fee, time, org.springframework.data.domain.PageRequest.of(page, size))
+        
+        // Pass empty string instead of null to fix PostgreSQL type inference error with LIKE
+        String specParam = (specialization == null) ? "" : specialization;
+        
+        return doctorRepository.searchDoctors(hospitalId, departmentId, specParam, fee, time, org.springframework.data.domain.PageRequest.of(page, size))
                 .map(this::mapToResponse);
     }
 

@@ -62,7 +62,8 @@ public class SecurityConfig {
         configuration.setAllowedOrigins(Arrays.asList(
                 "http://localhost:3000",    // CRA default
                 "http://localhost:5173",    // Vite default
-                "http://localhost:5174"     // Vite fallback port
+                "http://localhost:5174",    // Vite fallback port
+                "http://localhost:8085"     // Expo web
                 // Add your deployed frontend URL here when you deploy the React app, e.g.:
                 // "https://curaflow-frontend.onrender.com"
         ));

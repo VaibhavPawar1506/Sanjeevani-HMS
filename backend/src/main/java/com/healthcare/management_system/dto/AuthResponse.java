@@ -21,4 +21,6 @@ public class AuthResponse {
     private String hospitalName;
     private String hospitalCode;
     private Long hospitalId;
+    private Long patientId;
+    private String patientCode;
 }

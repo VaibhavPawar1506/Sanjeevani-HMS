@@ -10,7 +10,7 @@ export const Login = () => {
   const navigate = useNavigate()
   const { login, error, clearError, isLoading } = useAuthStore()
 
-  const [email, setEmail] = useState('admin@hospital.com')
+  const [email, setEmail] = useState('admin@test.com')
   const [password, setPassword] = useState('admin123')
   const [showPassword, setShowPassword] = useState(false)
   const [localError, setLocalError] = useState('')
@@ -29,14 +29,14 @@ export const Login = () => {
   }, [])
 
   const demoCredentials = {
-    ADMIN: { email: 'admin@hospital.com', password: 'admin123' },
-    DOCTOR: { email: 'alice@hospital.com', password: 'doctor123' },
-    SURGEON: { email: 'alice@hospital.com', password: 'doctor123' },
-    RECEPTIONIST: { email: 'receptionist@hospital.com', password: 'staff123' },
-    NURSE: { email: 'nurse@hospital.com', password: 'staff123' },
-    LAB_TECHNICIAN: { email: 'labtech@hospital.com', password: 'staff123' },
-    PHARMACIST: { email: 'pharmacist@hospital.com', password: 'staff123' },
-    WARD_BOY: { email: 'wardboy@hospital.com', password: 'staff123' },
+    ADMIN: { email: 'admin@test.com', password: 'admin123' },
+    DOCTOR: { email: 'alice@test.com', password: 'doctor123' },
+    SURGEON: { email: 'alice@test.com', password: 'doctor123' },
+    RECEPTIONIST: { email: 'staff@test.com', password: 'staff123' },
+    NURSE: { email: 'staff@test.com', password: 'staff123' },
+    LAB_TECHNICIAN: { email: 'staff@test.com', password: 'staff123' },
+    PHARMACIST: { email: 'staff@test.com', password: 'staff123' },
+    WARD_BOY: { email: 'staff@test.com', password: 'staff123' },
   }
 
   useEffect(() => {

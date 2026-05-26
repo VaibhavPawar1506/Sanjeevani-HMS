@@ -53,6 +53,13 @@ public class DoctorController {
         return ResponseEntity.ok(ApiResponse.success("Doctor profile retrieved", response));
     }
 
+    @GetMapping("/me")
+    @PreAuthorize("hasRole('DOCTOR')")
+    public ResponseEntity<ApiResponse<DoctorResponse>> getMyProfileMe(@AuthenticationPrincipal User user) {
+        DoctorResponse response = doctorService.getDoctorProfile(user);
+        return ResponseEntity.ok(ApiResponse.success("Doctor profile retrieved", response));
+    }
+
     @GetMapping("/search")
     @PreAuthorize("hasAnyRole('PATIENT', 'DOCTOR', 'ADMIN', 'RECEPTIONIST', 'SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<Page<DoctorResponse>>> searchDoctors(

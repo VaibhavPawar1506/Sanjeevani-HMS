@@ -72,6 +72,21 @@ public class DataSeeder implements CommandLineRunner {
                 .hospital(hospital)
                 .build();
         userRepository.save(receptionist);
+
+        // Create Demo Patient (used by the mobile app default credentials)
+        User patientUser = User.builder()
+                .fullName("Demo Patient")
+                .email("patient@test.com")
+                .password(passwordEncoder.encode("patient123"))
+                .role(Role.PATIENT)
+                .hospital(hospital)
+                .build();
+        patientUser = userRepository.save(patientUser);
+
+        Patient demoPatient = Patient.builder()
+                .user(patientUser)
+                .build();
+        patientRepository.save(demoPatient);
     }
 
     private void seedDemoHospitalNetwork() {

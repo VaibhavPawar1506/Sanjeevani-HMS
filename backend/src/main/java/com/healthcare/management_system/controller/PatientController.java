@@ -40,6 +40,16 @@ public class PatientController {
         return ResponseEntity.ok(ApiResponse.success("Patient profile retrieved", response));
     }
 
+    @GetMapping("/me")
+    @PreAuthorize("hasRole('PATIENT')")
+    public ResponseEntity<ApiResponse<PatientResponse>> getMyProfileMe(
+            @AuthenticationPrincipal User user) {
+        PatientResponse response = patientService.getPatientProfile(user);
+        auditLogService.log(user, patientService.getPatientEntity(user), "VIEW_PROFILE", "PATIENT_PROFILE",
+                String.valueOf(response.getId()), "Patient viewed their profile");
+        return ResponseEntity.ok(ApiResponse.success("Patient profile retrieved", response));
+    }
+
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('DOCTOR', 'ADMIN', 'STAFF', 'RECEPTIONIST')")
     public ResponseEntity<ApiResponse<PatientResponse>> getPatientById(

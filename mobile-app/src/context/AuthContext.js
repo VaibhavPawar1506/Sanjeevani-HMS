@@ -33,7 +33,7 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async ({ email, password }) => {
-    const response = await authAPI.login({ usernameOrEmail: email, password });
+    const response = await authAPI.login({ email, password });
     const session = response?.data?.data || response?.data || response;
     if (session?.role !== PATIENT_ROLE) {
       await storage.clearSession();
